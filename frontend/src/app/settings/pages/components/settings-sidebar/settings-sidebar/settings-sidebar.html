@@ -1,0 +1,52 @@
+<aside class="w-64 h-full border-r border-slate-100 bg-slate-50 p-4">
+  <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Settings</p>
+
+  <nav class="space-y-2">
+    <!-- Settings -->
+    <a
+      routerLink="/admin/settings"
+      routerLinkActive="bg-sky-100 text-sky-700"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-sky-50"
+    >
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+      >
+        <i class="fa-solid fa-gear text-sm text-sky-600"></i>
+      </div>
+
+      <span>Settings</span>
+    </a>
+
+    <!-- Page Settings -->
+    <a
+      routerLink="/admin/settings/page-settings"
+      routerLinkActive="bg-sky-100 text-sky-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-sky-50"
+    >
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+      >
+        <i class="fa-solid fa-file-lines text-sm text-sky-600"></i>
+      </div>
+
+      <span>Page Settings</span>
+    </a>
+
+    <!-- App Settings -->
+    <a
+      routerLink="/admin/settings/app-settings"
+      routerLinkActive="bg-sky-100 text-sky-700"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-sky-50"
+    >
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+      >
+        <i class="fa-solid fa-mobile-screen-button text-sm text-sky-600"></i>
+      </div>
+
+      <span>App Settings</span>
+    </a>
+  </nav>
+</aside>

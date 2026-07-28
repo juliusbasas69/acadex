@@ -1,0 +1,341 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Roles</h1>
+    <p class="mt-1 text-sm text-slate-500">Manage user roles and their assigned permissions.</p>
+  </div>
+
+  <!-- Card -->
+  <div class="overflow-hidden p-4 rounded-2xl border border-sky-100 bg-white shadow-sm">
+    <!-- Actions -->
+    <div
+      class="flex flex-col gap-2 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-end"
+    >
+      <!-- Create User -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Create Role</span>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex w-full gap-2 lg:max-w-md">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+          ></i>
+
+          <input
+            type="text"
+            placeholder="Search roles..."
+            class="h-10 w-full rounded-xl border border-slate-200 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Filter -->
+        <button
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+          title="Filters"
+        >
+          <i class="fa-solid fa-filter"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+      <div
+        class="thin-scrollbar overflow-x-auto rounded-2xl border border-sky-100 bg-white shadow-sm"
+      >
+        <table class="min-w-[1300px] table-fixed">
+          <thead class="bg-slate-50">
+            <tr class="border-b border-slate-200 text-left text-sm font-semibold text-slate-700">
+              <!-- Checkbox -->
+              <th class="w-12 px-4 py-3">
+                <input type="checkbox" />
+              </th>
+
+              <!-- Role -->
+              <th
+                class="w-64 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ROLE
+              </th>
+
+              <!-- Description -->
+              <th
+                class="w-80 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                DESCRIPTION
+              </th>
+
+              <!-- Assigned Users -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                USERS
+              </th>
+
+              <!-- Permissions -->
+              <th
+                class="w-64 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                PERMISSIONS
+              </th>
+
+              <!-- Status -->
+              <th
+                class="w-32 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                STATUS
+              </th>
+
+              <!-- Created -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                CREATED
+              </th>
+
+              <!-- Updated -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                UPDATED
+              </th>
+
+              <!-- Actions -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ACTIONS
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-100 text-sm">
+            <!-- Student 1 -->
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3">
+                <input type="checkbox" />
+              </td>
+
+              <!-- Role -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700"
+                  >
+                    AD
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-slate-800">Administrator</p>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Description -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="group relative">
+                  <span class="block max-w-[260px] truncate text-sm text-slate-600">
+                    Manage users, permissions, settings, and all system operations
+                  </span>
+
+                  <div
+                    class="pointer-events-none absolute bottom-full left-0 z-20 mb-2 hidden w-max max-w-xs rounded-lg bg-slate-800 px-3 py-2 text-xs text-white shadow-lg group-hover:block"
+                  >
+                    Manage users, permissions, settings, and all system operations
+                  </div>
+                </div>
+              </td>
+
+              <!-- Users -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200"
+                >
+                  <i class="fa-solid fa-users text-[10px]"></i>
+                  12 Users
+                </span>
+              </td>
+
+              <!-- Permissions -->
+              <!-- Permissions -->
+              <!-- Permissions -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 ring-1 ring-purple-200"
+                  >
+                    <i class="fa-solid fa-key text-[10px]"></i>
+                    39 Permissions
+                  </span>
+
+                  <!-- View Permissions -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-green-50 hover:text-green-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-eye text-sm"></i>
+
+                    <!-- Tooltip -->
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      View Permissions
+                    </span>
+                  </button>
+                </div>
+              </td>
+              <!-- Status -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 ring-1 ring-green-200"
+                >
+                  <i class="fa-solid fa-circle-check text-[10px]"></i>
+                  Active
+                </span>
+              </td>
+
+              <td class="whitespace-nowrap px-4 py-3 text-slate-500">Jul 28, 2026</td>
+
+              <td class="whitespace-nowrap px-4 py-3 text-slate-500">Jul 28, 2026</td>
+
+              <!-- Actions -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex justify-end gap-1.5">
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-green-50 hover:text-green-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-eye text-sm"></i>
+
+                    <!-- Tooltip -->
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      View Student
+                    </span>
+                  </button>
+
+                  <!-- Edit -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-sky-50 hover:text-sky-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-pen text-sm"></i>
+
+                    <!-- Tooltip -->
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      Edit Student
+                    </span>
+                  </button>
+
+                  <!-- Delete -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-red-50 hover:text-red-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-trash text-sm"></i>
+
+                    <!-- Tooltip -->
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      Delete Student
+                    </span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex items-center justify-between border-t border-slate-100 px-4 py-3">
+      <div class="text-sm text-slate-600">
+        <span class="font-semibold">128</span> roles
+
+        <span class="mx-2 text-slate-300">|</span>
+
+        Page <span class="font-semibold">1</span> of
+        <span class="font-semibold">13</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-600">Jump to</label>
+
+          <input
+            type="number"
+            min="1"
+            max="13"
+            value="1"
+            class="w-14 rounded-lg border border-slate-200 px-2 py-1.5 text-center text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50 disabled:opacity-50"
+          disabled
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <span
+          class="flex h-9 min-w-9 items-center justify-center rounded-lg bg-sky-600 px-3 text-sm font-semibold text-white"
+        >
+          1
+        </span>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+  <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">Administrator Permissions</h2>
+        <p class="text-sm text-slate-500">39 permissions assigned</p>
+      </div>
+
+      <button
+        class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="max-h-80 space-y-2 overflow-y-auto">
+      <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+        <span class="text-sm text-slate-700"> CanConfirm </span>
+
+        <i class="fa-solid fa-circle-check text-green-500"></i>
+      </div>
+
+      <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+        <span class="text-sm text-slate-700"> CanCreateUser </span>
+
+        <i class="fa-solid fa-circle-check text-green-500"></i>
+      </div>
+
+      <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+        <span class="text-sm text-slate-700"> CanDeleteUser </span>
+
+        <i class="fa-solid fa-circle-xmark text-red-500"></i>
+      </div>
+    </div>
+  </div>
+</div>

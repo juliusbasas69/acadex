@@ -1,0 +1,217 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Activity Log</h1>
+
+    <p class="mt-1 text-sm text-slate-500">Monitor user activities and track system changes.</p>
+  </div>
+
+  <!-- Card -->
+  <div class="overflow-hidden rounded-2xl border border-sky-100 bg-white p-4 shadow-sm">
+    <!-- Search -->
+    <div
+      class="flex flex-col gap-3 border-b border-slate-100 pb-4 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <div class="flex w-full gap-2 lg:max-w-md">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+          ></i>
+
+          <input
+            type="text"
+            placeholder="Search activity..."
+            class="h-10 w-full rounded-xl border border-slate-200 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Filter -->
+        <button
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+        >
+          <i class="fa-solid fa-filter"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="mt-4 overflow-hidden rounded-2xl border border-sky-100">
+      <div class="thin-scrollbar overflow-x-auto">
+        <table class="min-w-[1300px] table-fixed">
+          <thead class="bg-slate-50">
+            <tr class="border-b border-slate-200 text-left">
+              <th
+                class="w-64 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                USER
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ACTION
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                MODULE
+              </th>
+
+              <th
+                class="w-96 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                DESCRIPTION
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                DATE
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-100 text-sm">
+            <!-- Activity 1 -->
+            <tr class="transition hover:bg-slate-50">
+              <!-- User -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sm font-semibold text-sky-700"
+                  >
+                    AD
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-slate-800">Administrator</p>
+
+                    <p class="text-xs text-slate-500">admin@acadex.edu.ph</p>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Action -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 ring-1 ring-green-200"
+                >
+                  <i class="fa-solid fa-plus text-[10px]"></i>
+                  CREATE
+                </span>
+              </td>
+
+              <!-- Module -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span
+                  class="rounded-lg bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200"
+                >
+                  STUDENTS
+                </span>
+              </td>
+
+              <!-- Description -->
+              <td class="px-4 py-3">
+                <p class="max-w-[400px] truncate text-slate-600">
+                  Created a new student account for Juan Miguel Dela Cruz
+                </p>
+              </td>
+
+              <!-- Date -->
+              <td class="px-4 py-3 whitespace-nowrap text-slate-500">Jul 28, 2026 10:30 AM</td>
+            </tr>
+
+            <!-- Activity 2 -->
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700"
+                  >
+                    RG
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-slate-800">Registrar</p>
+
+                    <p class="text-xs text-slate-500">registrar@acadex.edu.ph</p>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-yellow-50 px-3 py-1 text-xs font-semibold text-yellow-700 ring-1 ring-yellow-200"
+                >
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                  UPDATE
+                </span>
+              </td>
+
+              <td class="px-4 py-3">
+                <span
+                  class="rounded-lg bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 ring-1 ring-purple-200"
+                >
+                  PROFESSORS
+                </span>
+              </td>
+
+              <td class="px-4 py-3 text-slate-600">
+                Updated professor information and assigned department
+              </td>
+
+              <td class="px-4 py-3 text-slate-500">Jul 28, 2026 09:15 AM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex items-center justify-between border-t border-slate-100 px-4 py-3">
+      <div class="text-sm text-slate-600">
+        <span class="font-semibold">128</span> logs
+
+        <span class="mx-2 text-slate-300">|</span>
+
+        Page <span class="font-semibold">1</span> of
+        <span class="font-semibold">13</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-600">Jump to</label>
+
+          <input
+            type="number"
+            min="1"
+            max="13"
+            value="1"
+            class="w-14 rounded-lg border border-slate-200 px-2 py-1.5 text-center text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50 disabled:opacity-50"
+          disabled
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <span
+          class="flex h-9 min-w-9 items-center justify-center rounded-lg bg-sky-600 px-3 text-sm font-semibold text-white"
+        >
+          1
+        </span>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
