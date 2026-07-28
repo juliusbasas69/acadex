@@ -1,0 +1,280 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Settings</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Manage system preferences and application configurations.
+    </p>
+  </div>
+
+  <!-- Settings Layout -->
+  <div
+    class="flex min-h-[600px] overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm"
+  >
+    <!-- Mini Sidebar -->
+    <app-settings-sidebar />
+
+    <!-- Content -->
+    <main class="flex-1 p-6">
+      <div class="space-y-4">
+        <!-- Header -->
+        <div>
+          <h2 class="text-lg font-semibold text-slate-800">Page Settings</h2>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Manage page access and assign roles that can access each page.
+          </p>
+        </div>
+
+        <div class="flex w-full gap-2">
+          <div class="relative flex-1 max-w-md">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search pages..."
+              class="h-10 w-full rounded-xl border border-slate-200 pl-10 pr-4 text-sm text-slate-700 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <button
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+            title="Filters"
+          >
+            <i class="fa-solid fa-filter"></i>
+          </button>
+        </div>
+
+        <!-- Pages -->
+        <div class="space-y-3">
+          <!-- Students List -->
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+                >
+                  <i class="fa-solid fa-users text-sm text-sky-600"></i>
+                </div>
+
+                <div>
+                  <p class="font-medium text-slate-800">Students List</p>
+                  <p class="text-xs text-slate-500">/admin/students</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role Dropdown -->
+            <div class="border-t border-slate-100 p-4">
+              <label
+                class="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+              >
+                Allowed Roles
+              </label>
+
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Selected Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Assigned Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Administrator</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Registrar</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Available Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Available Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Professor</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Student</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Students Create -->
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-9 w-9 items-center justify-center rounded-full bg-green-100 ring-1 ring-green-200"
+                >
+                  <i class="fa-solid fa-user-plus text-sm text-green-600"></i>
+                </div>
+
+                <div>
+                  <p class="font-medium text-slate-800">Students Create</p>
+                  <p class="text-xs text-slate-500">/admin/students/create</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role Dropdown -->
+            <div class="border-t border-slate-100 p-4">
+              <label
+                class="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+              >
+                Allowed Roles
+              </label>
+
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Selected Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Assigned Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Administrator</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Registrar</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Available Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Available Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Professor</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Student</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professors List -->
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 ring-1 ring-purple-200"
+                >
+                  <i class="fa-solid fa-chalkboard-user text-sm text-purple-600"></i>
+                </div>
+
+                <div>
+                  <p class="font-medium text-slate-800">Professors List</p>
+                  <p class="text-xs text-slate-500">/admin/professors</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role Dropdown -->
+            <div class="border-t border-slate-100 p-4">
+              <label
+                class="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+              >
+                Allowed Roles
+              </label>
+
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Selected Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Assigned Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Administrator</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Registrar</span>
+
+                      <i class="fa-solid fa-check text-green-500"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Available Roles -->
+                <div>
+                  <p class="mb-2 text-sm font-medium text-slate-700">Available Roles</p>
+
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Professor</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+
+                    <button
+                      class="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition hover:bg-sky-50"
+                    >
+                      <span>Student</span>
+
+                      <i class="fa-solid fa-plus text-sky-500"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
