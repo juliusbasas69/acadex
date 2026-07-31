@@ -28,6 +28,8 @@ export class Compiler implements AfterViewInit {
         },
 
         fontSize: 14,
+
+        wordWrap: 'on',
       });
     }
   }

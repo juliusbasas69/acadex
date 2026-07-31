@@ -1,0 +1,235 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Sections</h1>
+
+    <p class="mt-1 text-sm text-slate-500">
+      Manage class sections, assigned programs, advisers, and student capacity.
+    </p>
+  </div>
+
+  <!-- Card -->
+  <div class="overflow-hidden rounded-2xl border border-sky-100 bg-white p-4 shadow-sm">
+    <!-- Actions -->
+    <div
+      class="flex flex-col gap-2 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-end"
+    >
+      <!-- Create Section -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Create Section</span>
+      </button>
+
+      <!-- Download Template -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-file-excel"></i>
+        <span>Download Template</span>
+      </button>
+
+      <!-- Import -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-file-import"></i>
+        <span>Import Sections</span>
+      </button>
+
+      <!-- Export -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-file-export"></i>
+        <span>Export Sections</span>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex w-full gap-2 lg:max-w-md">
+        <div class="relative flex-1">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+          ></i>
+
+          <input
+            type="text"
+            placeholder="Search sections..."
+            class="h-10 w-full rounded-xl border border-slate-200 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <button
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+        >
+          <i class="fa-solid fa-filter"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-hidden rounded-2xl border border-sky-100 bg-white">
+      <div class="thin-scrollbar overflow-x-auto">
+        <table class="min-w-[1300px] table-fixed">
+          <thead class="bg-slate-50">
+            <tr class="border-b border-slate-200 text-left">
+              <th class="w-12 px-4 py-3">
+                <input type="checkbox" />
+              </th>
+
+              <th
+                class="w-56 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                SECTION
+              </th>
+
+              <th
+                class="w-64 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                PROGRAM
+              </th>
+
+              <th
+                class="w-32 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                YEAR LEVEL
+              </th>
+
+              <th
+                class="w-52 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ADVISER
+              </th>
+
+              <th
+                class="w-32 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                STATUS
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                CREATED
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                UPDATED
+              </th>
+
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ACTIONS
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-sm">
+            <tr class="transition hover:bg-slate-50">
+              <!-- Checkbox -->
+              <td class="px-4 py-3">
+                <input type="checkbox" />
+              </td>
+
+              <!-- Section -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sm font-semibold text-sky-700"
+                  >
+                    A
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-slate-800">BSCS-3A</p>
+
+                    <p class="text-xs text-slate-500">Section Code: SEC-2026-001</p>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Program -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="rounded-lg bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200"
+                  >
+                    BSCS
+                  </span>
+
+                  <span class="text-sm text-slate-600"> Computer Science </span>
+                </div>
+              </td>
+
+              <!-- Year Level -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span
+                  class="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 ring-1 ring-purple-200"
+                >
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  3rd Year
+                </span>
+              </td>
+
+              <!-- Adviser -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div>
+                  <p class="font-medium text-slate-700">Dr. Maria Santos</p>
+
+                  <p class="text-xs text-slate-500">Professor</p>
+                </div>
+              </td>
+
+              <!-- Status -->
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 ring-1 ring-green-200"
+                >
+                  <i class="fa-solid fa-circle-check text-[10px]"></i>
+                  Active
+                </span>
+              </td>
+
+              <!-- Created -->
+              <td class="px-4 py-3 whitespace-nowrap text-slate-500">Jul 28, 2026</td>
+
+              <!-- Updated -->
+              <td class="px-4 py-3 whitespace-nowrap text-slate-500">Jul 28, 2026</td>
+
+              <!-- Actions -->
+              <td class="px-4 py-3">
+                <div class="flex justify-end gap-2">
+                  <!-- View -->
+                  <button
+                    class="h-8 w-8 rounded-lg text-slate-500 transition hover:bg-green-50 hover:text-green-600"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+
+                  <!-- Edit -->
+                  <button
+                    class="h-8 w-8 rounded-lg text-slate-500 transition hover:bg-sky-50 hover:text-sky-600"
+                  >
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+
+                  <!-- Delete -->
+                  <button
+                    class="h-8 w-8 rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

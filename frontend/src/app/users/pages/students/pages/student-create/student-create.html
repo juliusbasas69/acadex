@@ -1,0 +1,224 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Create Student</h1>
+
+    <p class="mt-1 text-sm text-slate-500">
+      Register a new student account and assign academic information.
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Form -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Information</h2>
+
+      <div class="space-y-4">
+        <!-- Profile -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-600"> Profile Picture </label>
+
+          <input type="file" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+
+        <!-- Name -->
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> First Name </label>
+
+            <input
+              type="text"
+              placeholder="Juan"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Middle Name </label>
+
+            <input
+              type="text"
+              placeholder="Miguel"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Last Name </label>
+
+            <input
+              type="text"
+              placeholder="Dela Cruz"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Email </label>
+
+          <input
+            type="email"
+            placeholder="student@gmail.com"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Student ID -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Student ID </label>
+
+          <input
+            type="text"
+            placeholder="2026-000123"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Academic -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Course </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>BS Computer Science</option>
+              <option>BS Information Technology</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Year Level </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Section </label>
+
+          <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <option>BSCS-1A</option>
+            <option>BSCS-1B</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Status </label>
+
+          <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <option>Enrolled</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
+        >
+          <i class="fa-solid fa-user-plus"></i>
+          Create Student
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <!-- Preview -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Preview</h2>
+
+      <!-- Student Card -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <!-- Header -->
+        <div class="bg-sky-600 px-6 py-5">
+          <div class="flex items-center gap-4">
+            <!-- Avatar -->
+            <div
+              class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold text-sky-700 ring-4 ring-white/40"
+            >
+              JM
+            </div>
+
+            <div class="text-white">
+              <h3 class="text-xl font-bold">Juan Miguel Dela Cruz</h3>
+
+              <p class="mt-1 text-sm text-sky-100">BS Computer Science</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="space-y-4 p-6">
+          <!-- Email -->
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Email</p>
+
+              <p class="text-sm font-medium text-slate-700">juanmiguel@gmail.com</p>
+            </div>
+          </div>
+
+          <!-- Student ID -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600"
+            >
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Student ID</p>
+
+              <p class="text-sm font-medium text-slate-700">2026-000123</p>
+            </div>
+          </div>
+
+          <!-- Academic Info -->
+          <div class="grid grid-cols-2 gap-4 pt-3">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Year Level</p>
+
+              <p class="mt-1 text-sm font-semibold text-slate-700">1st Year</p>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Section</p>
+
+              <p class="mt-1 text-sm font-semibold text-slate-700">BSCS-1A</p>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div
+            class="flex items-center justify-between rounded-xl border border-green-100 bg-green-50 px-4 py-3"
+          >
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-green-600"></i>
+
+              <span class="text-sm font-medium text-green-700"> Enrollment Status </span>
+            </div>
+
+            <span class="text-sm font-bold text-green-700"> Enrolled </span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="border-t border-slate-100 bg-slate-50 px-6 py-3">
+          <p class="text-center text-xs text-slate-400">Acadex Student Profile Preview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

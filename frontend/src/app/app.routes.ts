@@ -10,6 +10,14 @@ const studentsRoutes: Routes = [
       );
     },
   },
+  {
+    path: 'students/create',
+    loadComponent: () => {
+      return import('./users/pages/students/pages/student-create/student-create').then(
+        (page) => page.StudentCreate,
+      );
+    },
+  },
 ];
 
 const professorsRoutes: Routes = [
@@ -18,6 +26,14 @@ const professorsRoutes: Routes = [
     loadComponent: () => {
       return import('./users/pages/professors/professor-list/professor-list').then(
         (page) => page.ProfessorList,
+      );
+    },
+  },
+  {
+    path: 'professors/create',
+    loadComponent: () => {
+      return import('./users/pages/professors/pages/professor-create/professor-create').then(
+        (page) => page.ProfessorCreate,
       );
     },
   },
@@ -90,6 +106,24 @@ const compilerRoutes = [
   },
 ];
 
+const sectionsRoutes = [
+  {
+    path: 'sections',
+    loadComponent: () => {
+      return import('./sections/pages/section-list/section-list').then((page) => page.SectionList);
+    },
+  },
+];
+
+const subjectsRoutes = [
+  {
+    path: 'subjects',
+    loadComponent: () => {
+      return import('./subjects/pages/subject-list/subject-list').then((page) => page.SubjectList);
+    },
+  },
+];
+
 const adminRoutes: Routes = [
   {
     path: 'admin',
@@ -102,6 +136,8 @@ const adminRoutes: Routes = [
       ...adminSettingsRoutes,
       ...logsRoutes,
       ...compilerRoutes,
+      ...sectionsRoutes,
+      ...subjectsRoutes,
     ],
   },
 ];

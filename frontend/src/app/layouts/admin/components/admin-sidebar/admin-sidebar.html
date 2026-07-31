@@ -38,7 +38,7 @@
   </div>
 
   <!-- Navigation -->
-  <nav class="flex-1 overflow-y-auto p-4">
+  <nav class="flex-1 overflow-y-auto p-4 scrollbar-thin">
     <!-- Dashboard -->
     <!-- Dashboard -->
     <div class="mb-6">
@@ -132,6 +132,100 @@
         </div>
 
         <span class="font-medium">Permissions</span>
+      </a>
+    </div>
+
+    <!-- Academic -->
+    <div class="mt-6">
+      <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Academic
+      </p>
+
+      <!-- Departments -->
+      <a
+        routerLink="/admin/departments"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-building-columns text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium"> Departments </span>
+      </a>
+
+      <!-- Sections -->
+      <a
+        routerLink="/admin/sections"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-layer-group text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium">Sections</span>
+      </a>
+
+      <!-- Subjects -->
+      <a
+        routerLink="/admin/subjects"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-book-open text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium">Subjects</span>
+      </a>
+
+      <!-- Assignments -->
+      <a
+        routerLink="/admin/assignments"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 in items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-clipboard-list text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium">Assignments</span>
+      </a>
+    </div>
+
+    <!-- Development -->
+    <div class="mt-6">
+      <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Development
+      </p>
+
+      <!-- Compiler -->
+      <a
+        routerLink="/admin/compiler"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-code text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium">Compiler</span>
       </a>
     </div>
 
