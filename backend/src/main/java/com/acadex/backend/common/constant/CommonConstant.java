@@ -24,4 +24,9 @@ public class CommonConstant {
     public static final int INTERNAL_SERVER_ERROR = 500;
 
     public static final String FILE_TIME_FORMAT = "yyyyMMdd_HHmmss";
+
+    public enum Status {
+        ACTIVE,
+        INACTIVE
+    }
 }

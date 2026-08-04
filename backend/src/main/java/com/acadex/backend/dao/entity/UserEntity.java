@@ -1,4 +1,4 @@
-package com.acadex.backend.dao;
+package com.acadex.backend.dao.entity;
 
 import java.sql.Timestamp;
 
@@ -23,7 +23,7 @@ public class UserEntity {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
     
     @Column(
         name = "email", 
@@ -55,5 +55,5 @@ public class UserEntity {
     @Column(
         name = "is_deleted",
         nullable = false)
-    private boolean isDeleted;
+    private boolean deleted;
 }
