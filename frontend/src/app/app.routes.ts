@@ -13,7 +13,7 @@ const studentsRoutes: Routes = [
   {
     path: 'students/create',
     loadComponent: () => {
-      return import('./users/pages/students/pages/student-create/student-create').then(
+      return import('./users/pages/students/student-create/student-create').then(
         (page) => page.StudentCreate,
       );
     },
@@ -32,7 +32,7 @@ const professorsRoutes: Routes = [
   {
     path: 'professors/create',
     loadComponent: () => {
-      return import('./users/pages/professors/pages/professor-create/professor-create').then(
+      return import('./users/pages/professors/professor-create/professor-create').then(
         (page) => page.ProfessorCreate,
       );
     },
@@ -46,6 +46,12 @@ const rolesRoutes: Routes = [
       return import('./roles/pages/roles/role-list/role-list').then((page) => page.RoleList);
     },
   },
+  {
+    path: 'roles/create',
+    loadComponent: () => {
+      return import('./roles/pages/roles/role-create/role-create').then((page) => page.RoleCreate);
+    },
+  },
 ];
 
 const permissionsRoutes: Routes = [
@@ -54,6 +60,14 @@ const permissionsRoutes: Routes = [
     loadComponent: () => {
       return import('./roles/pages/permissions/permission-list/permission-list').then(
         (page) => page.PermissionList,
+      );
+    },
+  },
+  {
+    path: 'permissions/create',
+    loadComponent: () => {
+      return import('./roles/pages/permissions/permission-create/permission-create').then(
+        (page) => page.PermissionCreate,
       );
     },
   },
