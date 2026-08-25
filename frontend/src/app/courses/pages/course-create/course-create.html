@@ -1,1 +1,199 @@
-<p>course-create works!</p>
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Create Course</h1>
+
+    <p class="mt-1 text-sm text-slate-500">
+      Create a new course and configure its academic information.
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- ================= FORM ================= -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Course Information</h2>
+
+      <form [formGroup]="courseForm" class="space-y-4">
+        <!-- Course Name -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Course Name </label>
+
+          <input
+            type="text"
+            formControlName="courseName"
+            placeholder="Bachelor of Science in Computer Science"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Course Code -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Course Code </label>
+
+          <input
+            type="text"
+            formControlName="courseCode"
+            placeholder="BSCS"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm uppercase outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Department </label>
+
+          <select
+            formControlName="department"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          >
+            <option value="">Select Department</option>
+            <option value="COMPUTER_STUDIES">Computer Studies</option>
+            <option value="BUSINESS">Business</option>
+            <option value="ENGINEERING">Engineering</option>
+            <option value="EDUCATION">Education</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Description </label>
+
+          <textarea
+            rows="5"
+            formControlName="description"
+            placeholder="Describe the course..."
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          ></textarea>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Status </label>
+
+          <select
+            formControlName="status"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          >
+            <option value="">Select Status</option>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+
+        <!-- Create -->
+        <button
+          type="submit"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
+        >
+          <i class="fa-solid fa-graduation-cap"></i>
+          Create Course
+        </button>
+      </form>
+    </div>
+
+    <!-- ================= PREVIEW ================= -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Course Preview</h2>
+
+      <!-- Course Card -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <!-- Header -->
+        <div class="bg-sky-600 px-6 py-5">
+          <div class="flex items-center gap-4">
+            <!-- Icon -->
+            <div
+              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white text-3xl text-sky-700 ring-4 ring-white/40"
+            >
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="min-w-0 flex-1 text-white">
+              <h3 class="truncate text-xl font-bold">
+                {{ courseForm.value.courseName || 'Course Name' }}
+              </h3>
+
+              <p class="mt-1 truncate text-sm text-sky-100">
+                {{ courseForm.value.courseCode || 'COURSE CODE' }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="space-y-4 p-6">
+          <!-- Course Code -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600"
+            >
+              <i class="fa-solid fa-code"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Course Code</p>
+
+              <p class="text-sm font-medium text-slate-700">
+                {{ courseForm.value.courseCode || '-' }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Department -->
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Department</p>
+
+              <p class="text-sm font-medium text-slate-700">
+                {{ courseForm.value.department || '-' }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="rounded-xl bg-slate-50 p-4">
+            <p class="text-xs text-slate-400">Description</p>
+
+            <p class="mt-2 text-sm leading-6 text-slate-700">
+              {{ courseForm.value.description || 'No description provided.' }}
+            </p>
+          </div>
+
+          <!-- Status -->
+          <div
+            class="flex items-center justify-between rounded-xl border px-4 py-3"
+            [class.border-green-100]="courseForm.value.status === true"
+            [class.bg-green-50]="courseForm.value.status === true"
+            [class.text-green-700]="courseForm.value.status === true"
+            [class.border-red-100]="courseForm.value.status === false"
+            [class.bg-red-50]="courseForm.value.status === false"
+            [class.text-red-700]="courseForm.value.status === false"
+          >
+            <div class="flex items-center gap-2">
+              @if (courseForm.value.status === true) {
+                <i class="fa-solid fa-circle-check text-green-600"></i>
+              } @else {
+                <i class="fa-solid fa-circle-xmark text-red-600"></i>
+              }
+
+              <span class="text-sm font-medium"> Course Status </span>
+            </div>
+
+            <span class="text-sm font-bold">
+              {{ courseForm.value.status ? 'ACTIVE' : 'INACTIVE' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="border-t border-slate-100 bg-slate-50 px-6 py-3">
+          <p class="text-center text-xs text-slate-400">Acadex Course Preview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

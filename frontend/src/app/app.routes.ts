@@ -138,6 +138,23 @@ const subjectsRoutes = [
   },
 ];
 
+const coursesRoutes = [
+  {
+    path: 'courses',
+    loadComponent: () => {
+      return import('./courses/pages/course-list/course-list').then((page) => page.CourseList);
+    },
+  },
+  {
+    path: 'courses/create',
+    loadComponent: () => {
+      return import('./courses/pages/course-create/course-create').then(
+        (page) => page.CourseCreate,
+      );
+    },
+  },
+];
+
 const adminRoutes: Routes = [
   {
     path: 'admin',
@@ -152,6 +169,7 @@ const adminRoutes: Routes = [
       ...compilerRoutes,
       ...sectionsRoutes,
       ...subjectsRoutes,
+      ...coursesRoutes,
     ],
   },
 ];

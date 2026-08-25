@@ -204,6 +204,21 @@
 
         <span class="font-medium">Assignments</span>
       </a>
+
+      <a
+        routerLink="/admin/courses"
+        routerLinkActive="bg-sky-100 text-sky-700"
+        (click)="onClose()"
+        class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition hover:bg-sky-50"
+      >
+        <div
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 ring-1 ring-sky-200"
+        >
+          <i class="fa-solid fa-graduation-cap text-sm text-sky-600"></i>
+        </div>
+
+        <span class="font-medium">Courses</span>
+      </a>
     </div>
 
     <!-- Development -->
