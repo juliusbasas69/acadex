@@ -4,17 +4,17 @@ import java.util.Objects;
 
 import com.acadex.backend.common.constant.MessageConstant;
 import com.acadex.backend.common.validation.PasswordMatches;
-import com.acadex.backend.dto.request.UserRequest;
+import com.acadex.backend.dto.request.UserRequestDto;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 public class PasswordMatchesValidator
-        implements ConstraintValidator<PasswordMatches, UserRequest> {
+        implements ConstraintValidator<PasswordMatches, UserRequestDto> {
 
     @Override
     public boolean isValid(
-            UserRequest request,
+            UserRequestDto request,
             ConstraintValidatorContext context) {
 
         if (request == null) {

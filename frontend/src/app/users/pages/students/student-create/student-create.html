@@ -9,7 +9,7 @@
   </div>
 
   <!-- Content -->
-  <div class="grid gap-6 lg:grid-cols-2">
+  <form class="grid gap-6 lg:grid-cols-2" [formGroup]="form" (ngSubmit)="onSubmit()">
     <!-- Form -->
     <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
       <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Information</h2>
@@ -30,6 +30,7 @@
             <input
               type="text"
               placeholder="Juan"
+              formControlName="firstName"
               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             />
           </div>
@@ -40,6 +41,7 @@
             <input
               type="text"
               placeholder="Miguel"
+              formControlName="middleName"
               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             />
           </div>
@@ -50,6 +52,7 @@
             <input
               type="text"
               placeholder="Dela Cruz"
+              formControlName="lastName"
               class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             />
           </div>
@@ -62,6 +65,7 @@
           <input
             type="email"
             placeholder="student@gmail.com"
+            formControlName="email"
             class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
           />
         </div>
@@ -73,6 +77,7 @@
           <input
             type="text"
             placeholder="2026-000123"
+            formControlName="studentId"
             class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
           />
         </div>
@@ -120,6 +125,223 @@
           </select>
         </div>
 
+        <!-- Account -->
+        <div class="border-t border-slate-100 pt-5">
+          <h3 class="mb-4 text-base font-semibold text-slate-800">Account Information</h3>
+
+          <div class="space-y-4">
+            <!-- Username -->
+            <div>
+              <label class="mb-1 block text-sm text-slate-600"> Username </label>
+
+              <input
+                type="text"
+                placeholder="juan.delacruz"
+                class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="grid gap-4 sm:grid-cols-2">
+              <!-- Password -->
+              <div class="w-full">
+                <label class="mb-1 block text-sm text-slate-600"> Password </label>
+
+                <!-- Password Input -->
+                <div class="relative w-full">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    formControlName="password"
+                    placeholder="Enter password"
+                    class="h-10 w-full rounded-xl border border-slate-200 px-3 pr-10 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                  />
+
+                  <!-- Show / Hide Password -->
+                  <button
+                    type="button"
+                    (click)="showPassword = !showPassword"
+                    class="absolute right-3 top-5 flex -translate-y-1/2 items-center justify-center text-slate-400 transition hover:text-sky-600"
+                  >
+                    <i
+                      class="fa-solid"
+                      [class.fa-eye]="!showPassword"
+                      [class.fa-eye-slash]="showPassword"
+                    ></i>
+                  </button>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="mt-2 flex items-center gap-3 text-xs">
+                  <!-- Alphanumeric -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasAlphanumeric()"
+                    [class.text-red-500]="!hasAlphanumeric()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasAlphanumeric()"
+                      [class.bg-red-500]="!hasAlphanumeric()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasAlphanumeric()"
+                        [class.fa-xmark]="!hasAlphanumeric()"
+                      ></i>
+                    </span>
+
+                    <span>A-z/0-9</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Special Character -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasSpecialCharacter()"
+                    [class.text-red-500]="!hasSpecialCharacter()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasSpecialCharacter()"
+                      [class.bg-red-500]="!hasSpecialCharacter()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasSpecialCharacter()"
+                        [class.fa-xmark]="!hasSpecialCharacter()"
+                      ></i>
+                    </span>
+
+                    <span>-*.'</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Length -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasEightCharacters()"
+                    [class.text-red-500]="!hasEightCharacters()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasEightCharacters()"
+                      [class.bg-red-500]="!hasEightCharacters()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasEightCharacters()"
+                        [class.fa-xmark]="!hasEightCharacters()"
+                      ></i>
+                    </span>
+
+                    <span>8-32</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="w-full">
+                <label class="mb-1 block text-sm text-slate-600"> Confirm Password </label>
+
+                <!-- Password Input -->
+                <div class="relative w-full">
+                  <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    formControlName="confirmPassword"
+                    placeholder="Enter confirm password"
+                    class="h-10 w-full rounded-xl border border-slate-200 px-3 pr-10 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                  />
+
+                  <!-- Show / Hide Password -->
+                  <button
+                    type="button"
+                    (click)="showConfirmPassword = !showConfirmPassword"
+                    class="absolute right-3 top-5 flex -translate-y-1/2 items-center justify-center text-slate-400 transition hover:text-sky-600"
+                  >
+                    <i
+                      class="fa-solid"
+                      [class.fa-eye]="!showConfirmPassword"
+                      [class.fa-eye-slash]="showConfirmPassword"
+                    ></i>
+                  </button>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="mt-2 flex items-center gap-3 text-xs">
+                  <!-- Alphanumeric -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasAlphanumeric()"
+                    [class.text-red-500]="!hasAlphanumeric()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasAlphanumeric()"
+                      [class.bg-red-500]="!hasAlphanumeric()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasAlphanumeric()"
+                        [class.fa-xmark]="!hasAlphanumeric()"
+                      ></i>
+                    </span>
+
+                    <span>A-z/0-9</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Special Character -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasSpecialCharacter()"
+                    [class.text-red-500]="!hasSpecialCharacter()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasSpecialCharacter()"
+                      [class.bg-red-500]="!hasSpecialCharacter()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasSpecialCharacter()"
+                        [class.fa-xmark]="!hasSpecialCharacter()"
+                      ></i>
+                    </span>
+
+                    <span>-*.'</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Length -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasEightCharacters()"
+                    [class.text-red-500]="!hasEightCharacters()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasEightCharacters()"
+                      [class.bg-red-500]="!hasEightCharacters()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasEightCharacters()"
+                        [class.fa-xmark]="!hasEightCharacters()"
+                      ></i>
+                    </span>
+
+                    <span>8-32</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Submit -->
         <button
           class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
@@ -131,8 +353,8 @@
     </div>
 
     <!-- Preview -->
-    <!-- Preview -->
     <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <!-- Student Preview -->
       <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Preview</h2>
 
       <!-- Student Card -->
@@ -148,7 +370,17 @@
             </div>
 
             <div class="text-white">
-              <h3 class="text-xl font-bold">Juan Miguel Dela Cruz</h3>
+              <h3 class="text-xl font-bold">
+                {{
+                  form.value.firstName || form.value.middleName || form.value.lastName
+                    ? (form.value.firstName || '') +
+                      ' ' +
+                      (form.value.middleName || '') +
+                      ' ' +
+                      (form.value.lastName || '')
+                    : 'FirstName MiddleName LastName'
+                }}
+              </h3>
 
               <p class="mt-1 text-sm text-sky-100">BS Computer Science</p>
             </div>
@@ -165,7 +397,6 @@
 
             <div>
               <p class="text-xs text-slate-400">Email</p>
-
               <p class="text-sm font-medium text-slate-700">juanmiguel@gmail.com</p>
             </div>
           </div>
@@ -180,7 +411,6 @@
 
             <div>
               <p class="text-xs text-slate-400">Student ID</p>
-
               <p class="text-sm font-medium text-slate-700">2026-000123</p>
             </div>
           </div>
@@ -189,13 +419,11 @@
           <div class="grid grid-cols-2 gap-4 pt-3">
             <div class="rounded-xl bg-slate-50 p-3">
               <p class="text-xs text-slate-400">Year Level</p>
-
               <p class="mt-1 text-sm font-semibold text-slate-700">1st Year</p>
             </div>
 
             <div class="rounded-xl bg-slate-50 p-3">
               <p class="text-xs text-slate-400">Section</p>
-
               <p class="mt-1 text-sm font-semibold text-slate-700">BSCS-1A</p>
             </div>
           </div>
@@ -219,6 +447,44 @@
           <p class="text-center text-xs text-slate-400">Acadex Student Profile Preview</p>
         </div>
       </div>
+
+      <!-- Account Preview -->
+      <h2 class="mb-5 mt-6 text-lg font-semibold text-slate-800">Account Preview</h2>
+
+      <!-- Account Card -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="space-y-4">
+          <!-- Username -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600"
+            >
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400">Username</p>
+
+              <p class="truncate text-sm font-medium text-slate-700">juan.delacruz</p>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600"
+            >
+              <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400">Password</p>
+
+              <p class="text-sm font-medium tracking-wider text-slate-700">••••••••••</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </form>
 </div>

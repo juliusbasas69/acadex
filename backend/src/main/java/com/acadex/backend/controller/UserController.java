@@ -57,8 +57,8 @@ public class UserController {
         }
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<?> createUser(
+    @PostMapping("/create/student")
+    public ResponseEntity<?> createStudent(
         @Validated(CreateValidationGroup.class) @RequestBody UserRequestDto request
     ){
 

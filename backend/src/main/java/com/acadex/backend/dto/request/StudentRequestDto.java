@@ -11,11 +11,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-@PasswordMatches(
-    groups={CreateValidationGroup.class, EditValidationGroup.class},
-    message = PASSWORDS_DO_NOT_MATCH
-)
-public record UserRequest(
+// @PasswordMatches(
+//     groups={CreateValidationGroup.class, EditValidationGroup.class},
+//     message = PASSWORDS_DO_NOT_MATCH
+// )
+public record StudentRequestDto(
+    
     @NotBlank(
         message = FIRST_NAME_REQUIRED, 
         groups={CreateValidationGroup.class, EditValidationGroup.class})
