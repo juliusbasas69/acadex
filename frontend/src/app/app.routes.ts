@@ -1,6 +1,15 @@
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layouts/admin/admin-layout/admin-layout';
 
+const loginRoutes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => {
+      return import('./login/login').then((page) => page.Login);
+    },
+  },
+];
+
 const studentsRoutes: Routes = [
   {
     path: 'students',
@@ -155,6 +164,25 @@ const coursesRoutes = [
   },
 ];
 
+const departmentsRoutes = [
+  {
+    path: 'departments',
+    loadComponent: () => {
+      return import('./departments/pages/department-list/department-list').then(
+        (page) => page.DepartmentList,
+      );
+    },
+  },
+  {
+    path: 'departments/create',
+    loadComponent: () => {
+      return import('./departments/pages/department-create/department-create').then(
+        (page) => page.DepartmentCreate,
+      );
+    },
+  },
+];
+
 const adminRoutes: Routes = [
   {
     path: 'admin',
@@ -170,10 +198,11 @@ const adminRoutes: Routes = [
       ...sectionsRoutes,
       ...subjectsRoutes,
       ...coursesRoutes,
+      ...departmentsRoutes,
     ],
   },
 ];
 
 const userRoutes: Routes = [];
 
-export const routes: Routes = [...adminRoutes];
+export const routes: Routes = [...loginRoutes, ...adminRoutes];
