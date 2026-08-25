@@ -19,7 +19,6 @@
     "@angular/platform-browser": "^22.0.0",
     "@angular/platform-server": "^22.0.0",
     "@angular/router": "^22.0.0",
-    "@angular/ssr": "^22.0.8",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "bootstrap-icons": "^1.13.1",
     "express": "^5.1.0",

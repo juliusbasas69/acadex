@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layouts/admin/admin-layout/admin-layout';
+import { AdminGuard } from './auth/guards/auth.guard';
 
 const loginRoutes: Routes = [
   {
     path: 'login',
     loadComponent: () => {
-      return import('./login/login').then((page) => page.Login);
+      return import('./auth/pages/login/login').then((page) => page.Login);
     },
   },
 ];
@@ -186,6 +187,7 @@ const departmentsRoutes = [
 const adminRoutes: Routes = [
   {
     path: 'admin',
+    canActivate: [AdminGuard],
     component: AdminLayout,
     children: [
       ...studentsRoutes,
@@ -199,6 +201,14 @@ const adminRoutes: Routes = [
       ...subjectsRoutes,
       ...coursesRoutes,
       ...departmentsRoutes,
+      {
+        path: 'dashboard',
+        loadComponent: () => {
+          return import('./dashboards/admin/pages/dashboard/dashboard').then(
+            (page) => page.Dashboard,
+          );
+        },
+      },
     ],
   },
 ];

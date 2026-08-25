@@ -12,7 +12,7 @@ import com.acadex.backend.dao.entity.UserEntity;
 public interface UserDao extends JpaRepository<UserEntity, Integer>{
     
     public final String FIND_USER_BY_EMAIL = """ 
-			SELECT e FROM UserEntity e WHERE e.email = :email AND e.isDeleted = false
+			SELECT e FROM UserEntity e WHERE e.email = :email AND e.deleted = false
 			""";
 	
 	@Query(FIND_USER_BY_EMAIL)
@@ -21,7 +21,7 @@ public interface UserDao extends JpaRepository<UserEntity, Integer>{
     public final String GET_ALL_USERS = """
 			SELECT e 
 			FROM UserEntity e 
-			WHERE e.isDeleted = false
+			WHERE e.deleted = false
 			AND (
 				(:search IS NOT NULL AND :search <> '' AND (
 					LOWER(e.email) LIKE LOWER(CONCAT('%', :search, '%'))

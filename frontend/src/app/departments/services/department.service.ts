@@ -3,8 +3,8 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DepartmentRequest } from '../../models/department.model';
 import { SuccessResponse } from '../../models/common/api-response.model';
-import { environment } from '../../environments/environment';
-import { AuthStorage } from '../../core/storage/authStorage.util';
+import { environment } from '../../../environments/environment.production';
+import { AuthStorage } from '../../auth/storage/authStorage.util';
 
 @Service()
 export class DepartmentService {

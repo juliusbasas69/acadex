@@ -15,8 +15,8 @@ import jakarta.validation.constraints.Size;
 //     groups={CreateValidationGroup.class, EditValidationGroup.class},
 //     message = PASSWORDS_DO_NOT_MATCH
 // )
-public record StudentRequestDto(
-    
+public record UserRequestDto(
+     
     @NotBlank(
         message = FIRST_NAME_REQUIRED, 
         groups={CreateValidationGroup.class, EditValidationGroup.class})

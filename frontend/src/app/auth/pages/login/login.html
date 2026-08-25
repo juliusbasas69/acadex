@@ -1,0 +1,126 @@
+<div class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
+  <div class="w-full max-w-md">
+    <!-- Logo / Brand -->
+    <div class="mb-8 text-center">
+      <div class="mb-6 flex items-center justify-center gap-5">
+        <!-- Acadex Logo -->
+        <div class="flex h-16 w-16 items-center justify-center">
+          <img src="assets/images/acadex-logo.png" alt="Acadex" class="h-16 w-16 object-contain" />
+        </div>
+
+        <!-- Partnership Divider -->
+        <div class="h-10 w-px bg-slate-200"></div>
+
+        <!-- School Logo -->
+        <div class="flex h-16 w-16 items-center justify-center">
+          <img src="assets/images/school-logo.png" alt="School" class="h-16 w-16 object-contain" />
+        </div>
+      </div>
+
+      <h1 class="text-2xl font-bold text-slate-800">Welcome to Acadex</h1>
+
+      <p class="mt-1 text-sm text-slate-500">Sign in to access your account</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Sign In</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+        <!-- Username -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-600"> Email </label>
+
+          <div class="relative">
+            <i
+              class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+            ></i>
+
+            <input
+              type="text"
+              formControlName="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-700 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+            <p class="mt-1 text-xs text-red-500">Email is required.</p>
+          }
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-600"> Password </label>
+
+          <div class="relative">
+            <i
+              class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+            ></i>
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm text-slate-700 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+
+            <!-- Show / Hide Password -->
+            <button
+              type="button"
+              (click)="showPassword = !showPassword"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-sky-600"
+            >
+              <i
+                class="fa-solid"
+                [class.fa-eye]="!showPassword"
+                [class.fa-eye-slash]="showPassword"
+              ></i>
+            </button>
+          </div>
+
+          @if (
+            loginForm.controls.password.touched && loginForm.controls.password.hasError('required')
+          ) {
+            <p class="mt-1 text-xs text-red-500">Password is required.</p>
+          }
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="flex items-center justify-between">
+          <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-500">
+            <input
+              type="checkbox"
+              class="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+            />
+
+            Remember me
+          </label>
+
+          <a href="#" class="text-sm font-medium text-sky-600 transition hover:text-sky-700">
+            Forgot password?
+          </a>
+        </div>
+
+        <!-- Login Button -->
+        <button
+          type="submit"
+          class="group relative flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-sky-600 text-sm font-medium text-white transition-all duration-200 hover:scale-[1.01] hover:bg-sky-700 active:scale-[0.99]"
+        >
+          <!-- Shine Sweep -->
+          <span
+            class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/20 opacity-0 transition-all duration-500 group-hover:left-[120%] group-hover:opacity-100"
+          ></span>
+
+          <i class="fa-solid fa-right-to-bracket relative"></i>
+          <span class="relative">Sign In</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <p class="mt-6 text-center text-xs text-slate-400">© 2026 Acadex. All rights reserved.</p>
+  </div>
+</div>

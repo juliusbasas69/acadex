@@ -4,8 +4,6 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.Cache;
-import org.springframework.cache.CacheManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
@@ -24,9 +22,6 @@ public class UserLogicImpl implements UserLogic{
     @Autowired
     private UserDao userDao;
 
-    @Autowired
-    private CacheManager cacheManager;
-
     @Override
     public void saveUser(UserEntity user) {
         
@@ -36,22 +31,22 @@ public class UserLogicImpl implements UserLogic{
     @Override
     public UserEntity findUserByEmail(String email) {
 
-        Cache cache = cacheManager.getCache("users");
+        // Cache cache = cacheManager.getCache("users");
 
-        if (cache != null) {
-            UserEntity cached = cache.get(email, UserEntity.class);
-            if (cached != null) {
-                return cached;
-            }
-        }
+        // if (cache != null) {
+        //     UserEntity cached = cache.get(email, UserEntity.class);
+        //     if (cached != null) {
+        //         return cached;
+        //     }
+        // }
 
-        System.out.println("DB CALLED");
+        // System.out.println("DB CALLED");
 
         UserEntity user = userDao.findUserByEmail(email);
 
-        if (cache != null && user != null) {
-            cache.put(user.getEmail(), user);
-        }
+        // if (cache != null && user != null) {
+        //     cache.put(user.getEmail(), user);
+        // }
 
         return user;
     }
