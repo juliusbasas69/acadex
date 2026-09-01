@@ -1,0 +1,588 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Create Student</h1>
+
+    <p class="mt-1 text-sm text-slate-500">
+      Register a new student account and assign academic information.
+    </p>
+  </div>
+
+  <!-- Content -->
+  <form class="grid gap-6 lg:grid-cols-2" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Form -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Information</h2>
+
+      <div class="space-y-4">
+        <!-- Profile -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-600"> Profile Picture </label>
+
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+          />
+        </div>
+
+        <!-- Cropper Modal -->
+        @if (showCropper) {
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+            <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+              <h2 class="mb-5 text-lg font-semibold text-slate-800">Adjust Profile Picture</h2>
+
+              <!-- Cropper -->
+              <div
+                #cropContainer
+                class="relative mx-auto h-80 w-80 overflow-hidden rounded-xl bg-white"
+                (mousedown)="startDrag($event)"
+                (mousemove)="onDrag($event)"
+                (mouseup)="stopDrag()"
+                (mouseleave)="stopDrag()"
+              >
+                <!-- Image -->
+                <img
+                  [src]="imagePreview"
+                  [style.width.px]="imageWidth"
+                  [style.height.px]="imageHeight"
+                  [style.left.px]="imageX"
+                  [style.top.px]="imageY"
+                  class="absolute max-w-none select-none"
+                  draggable="false"
+                />
+
+                <!-- Dark outside crop area -->
+                <div
+                  class="pointer-events-none absolute inset-0"
+                  style="
+                    background: radial-gradient(
+                      circle 160px at center,
+                      transparent 159px,
+                      rgba(0, 0, 0, 0.55) 161px
+                    );
+                  "
+                ></div>
+
+                <!-- Crop circle -->
+                <div
+                  class="pointer-events-none absolute inset-0 rounded-full border-2 border-white"
+                ></div>
+              </div>
+
+              <!-- Zoom -->
+              <div class="mt-6">
+                <div class="mb-2 flex justify-between">
+                  <span class="text-sm font-medium text-slate-600"> Zoom </span>
+
+                  <span class="text-sm text-slate-400"> {{ zoom.toFixed(1) }}x </span>
+                </div>
+
+                <input
+                  type="range"
+                  min="1"
+                  max="3"
+                  step="0.1"
+                  [value]="zoom"
+                  (input)="changeZoom($event)"
+                  class="w-full"
+                />
+              </div>
+
+              <!-- Buttons -->
+              <div class="mt-6 flex justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeCropper()"
+                  class="rounded-xl px-4 py-2 text-sm text-slate-600 hover:bg-slate-100"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="button"
+                  (click)="saveCrop()"
+                  class="rounded-xl bg-sky-500 px-5 py-2 text-sm font-medium text-white hover:bg-sky-600"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Name -->
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> First Name </label>
+
+            <input
+              type="text"
+              placeholder="Juan"
+              formControlName="firstName"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Middle Name </label>
+
+            <input
+              type="text"
+              placeholder="Miguel"
+              formControlName="middleName"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Last Name </label>
+
+            <input
+              type="text"
+              placeholder="Dela Cruz"
+              formControlName="lastName"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Email </label>
+
+          <input
+            type="email"
+            placeholder="student@gmail.com"
+            formControlName="email"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Student ID -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Student ID </label>
+
+          <input
+            type="text"
+            placeholder="2026-000123"
+            formControlName="studentId"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Academic -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Course </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>BS Computer Science</option>
+              <option>BS Information Technology</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Year Level </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Section </label>
+
+          <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <option>BSCS-1A</option>
+            <option>BSCS-1B</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Status </label>
+
+          <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <option>Enrolled</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+        <!-- Account -->
+        <div class="border-t border-slate-100 pt-5">
+          <h3 class="mb-4 text-base font-semibold text-slate-800">Account Information</h3>
+
+          <div class="space-y-4">
+            <!-- Username -->
+            <div>
+              <label class="mb-1 block text-sm text-slate-600"> Username </label>
+
+              <input
+                type="text"
+                placeholder="juan.delacruz"
+                class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="grid gap-4 sm:grid-cols-2">
+              <!-- Password -->
+              <div class="w-full">
+                <label class="mb-1 block text-sm text-slate-600"> Password </label>
+
+                <!-- Password Input -->
+                <div class="relative w-full">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    formControlName="password"
+                    placeholder="Enter password"
+                    class="h-10 w-full rounded-xl border border-slate-200 px-3 pr-10 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                  />
+
+                  <!-- Show / Hide Password -->
+                  <button
+                    type="button"
+                    (click)="showPassword = !showPassword"
+                    class="absolute right-3 top-5 flex -translate-y-1/2 items-center justify-center text-slate-400 transition hover:text-sky-600"
+                  >
+                    <i
+                      class="fa-solid"
+                      [class.fa-eye]="!showPassword"
+                      [class.fa-eye-slash]="showPassword"
+                    ></i>
+                  </button>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="mt-2 flex items-center gap-3 text-xs">
+                  <!-- Alphanumeric -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasAlphanumeric()"
+                    [class.text-red-500]="!hasAlphanumeric()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasAlphanumeric()"
+                      [class.bg-red-500]="!hasAlphanumeric()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasAlphanumeric()"
+                        [class.fa-xmark]="!hasAlphanumeric()"
+                      ></i>
+                    </span>
+
+                    <span>A-z/0-9</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Special Character -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasSpecialCharacter()"
+                    [class.text-red-500]="!hasSpecialCharacter()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasSpecialCharacter()"
+                      [class.bg-red-500]="!hasSpecialCharacter()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasSpecialCharacter()"
+                        [class.fa-xmark]="!hasSpecialCharacter()"
+                      ></i>
+                    </span>
+
+                    <span>-*.'</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Length -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasEightCharacters()"
+                    [class.text-red-500]="!hasEightCharacters()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasEightCharacters()"
+                      [class.bg-red-500]="!hasEightCharacters()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasEightCharacters()"
+                        [class.fa-xmark]="!hasEightCharacters()"
+                      ></i>
+                    </span>
+
+                    <span>8-32</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="w-full">
+                <label class="mb-1 block text-sm text-slate-600"> Confirm Password </label>
+
+                <!-- Password Input -->
+                <div class="relative w-full">
+                  <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    formControlName="confirmPassword"
+                    placeholder="Enter confirm password"
+                    class="h-10 w-full rounded-xl border border-slate-200 px-3 pr-10 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                  />
+
+                  <!-- Show / Hide Password -->
+                  <button
+                    type="button"
+                    (click)="showConfirmPassword = !showConfirmPassword"
+                    class="absolute right-3 top-5 flex -translate-y-1/2 items-center justify-center text-slate-400 transition hover:text-sky-600"
+                  >
+                    <i
+                      class="fa-solid"
+                      [class.fa-eye]="!showConfirmPassword"
+                      [class.fa-eye-slash]="showConfirmPassword"
+                    ></i>
+                  </button>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="mt-2 flex items-center gap-3 text-xs">
+                  <!-- Alphanumeric -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasAlphanumeric()"
+                    [class.text-red-500]="!hasAlphanumeric()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasAlphanumeric()"
+                      [class.bg-red-500]="!hasAlphanumeric()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasAlphanumeric()"
+                        [class.fa-xmark]="!hasAlphanumeric()"
+                      ></i>
+                    </span>
+
+                    <span>A-z/0-9</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Special Character -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasSpecialCharacter()"
+                    [class.text-red-500]="!hasSpecialCharacter()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasSpecialCharacter()"
+                      [class.bg-red-500]="!hasSpecialCharacter()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasSpecialCharacter()"
+                        [class.fa-xmark]="!hasSpecialCharacter()"
+                      ></i>
+                    </span>
+
+                    <span>-*.'</span>
+                  </div>
+
+                  <span class="text-slate-300">|</span>
+
+                  <!-- Length -->
+                  <div
+                    class="flex items-center gap-1.5"
+                    [class.text-green-600]="hasEightCharacters()"
+                    [class.text-red-500]="!hasEightCharacters()"
+                  >
+                    <span
+                      class="flex h-4 w-4 items-center justify-center rounded-full text-[8px] text-white"
+                      [class.bg-green-500]="hasEightCharacters()"
+                      [class.bg-red-500]="!hasEightCharacters()"
+                    >
+                      <i
+                        class="fa-solid"
+                        [class.fa-check]="hasEightCharacters()"
+                        [class.fa-xmark]="!hasEightCharacters()"
+                      ></i>
+                    </span>
+
+                    <span>8-32</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
+        >
+          <i class="fa-solid fa-user-plus"></i>
+          Create Student
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <!-- Student Preview -->
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Student Preview</h2>
+
+      <!-- Student Card -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <!-- Header -->
+        <div class="bg-sky-600 px-6 py-5">
+          <div class="flex items-center gap-4">
+            <!-- Avatar -->
+            @if (croppedImage) {
+              <img
+                [src]="croppedImage"
+                alt="Profile"
+                class="flex h-20 w-20 rounded-full object-cover ring-4 ring-white/40"
+              />
+            } @else {
+              <div
+                class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold text-sky-700 ring-4 ring-white/40"
+              >
+                JM
+              </div>
+            }
+
+            <div class="text-white">
+              <h3 class="text-xl font-bold">
+                {{
+                  form.value.firstName || form.value.middleName || form.value.lastName
+                    ? (form.value.firstName || '') +
+                      ' ' +
+                      (form.value.middleName || '') +
+                      ' ' +
+                      (form.value.lastName || '')
+                    : 'FirstName MiddleName LastName'
+                }}
+              </h3>
+
+              <p class="mt-1 text-sm text-sky-100">BS Computer Science</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="space-y-4 p-6">
+          <!-- Email -->
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Email</p>
+              <p class="text-sm font-medium text-slate-700">juanmiguel@gmail.com</p>
+            </div>
+          </div>
+
+          <!-- Student ID -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-purple-600"
+            >
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Student ID</p>
+              <p class="text-sm font-medium text-slate-700">2026-000123</p>
+            </div>
+          </div>
+
+          <!-- Academic Info -->
+          <div class="grid grid-cols-2 gap-4 pt-3">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Year Level</p>
+              <p class="mt-1 text-sm font-semibold text-slate-700">1st Year</p>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Section</p>
+              <p class="mt-1 text-sm font-semibold text-slate-700">BSCS-1A</p>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div
+            class="flex items-center justify-between rounded-xl border border-green-100 bg-green-50 px-4 py-3"
+          >
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-green-600"></i>
+
+              <span class="text-sm font-medium text-green-700"> Enrollment Status </span>
+            </div>
+
+            <span class="text-sm font-bold text-green-700"> Enrolled </span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="border-t border-slate-100 bg-slate-50 px-6 py-3">
+          <p class="text-center text-xs text-slate-400">Acadex Student Profile Preview</p>
+        </div>
+      </div>
+
+      <!-- Account Preview -->
+      <h2 class="mb-5 mt-6 text-lg font-semibold text-slate-800">Account Preview</h2>
+
+      <!-- Account Card -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="space-y-4">
+          <!-- Username -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600"
+            >
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400">Username</p>
+
+              <p class="truncate text-sm font-medium text-slate-700">juan.delacruz</p>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600"
+            >
+              <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400">Password</p>
+
+              <p class="text-sm font-medium tracking-wider text-slate-700">••••••••••</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

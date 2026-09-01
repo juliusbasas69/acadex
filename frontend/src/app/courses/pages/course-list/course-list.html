@@ -1,0 +1,290 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Courses</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Manage courses and maintain available academic programs.
+    </p>
+  </div>
+
+  <!-- Card -->
+  <div class="overflow-hidden p-4 rounded-2xl border border-sky-100 bg-white shadow-sm">
+    <!-- Actions -->
+    <div
+      class="flex flex-col gap-2 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-end"
+    >
+      <!-- Create Course -->
+      <button
+        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-sky-700 active:scale-95"
+      >
+        <i class="fa-solid fa-plus"></i>
+        <span>Create Course</span>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex w-full gap-2 lg:max-w-md">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400"
+          ></i>
+
+          <input
+            type="text"
+            placeholder="Search permissions..."
+            class="h-10 w-full rounded-xl border border-slate-200 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Filter -->
+        <button
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 active:scale-95"
+          title="Filters"
+        >
+          <i class="fa-solid fa-filter"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+      <div
+        class="thin-scrollbar overflow-x-auto rounded-2xl border border-sky-100 bg-white shadow-sm"
+      >
+        <table class="min-w-[1300px] table-fixed">
+          <thead class="bg-slate-50">
+            <tr class="border-b border-slate-200 text-left text-sm font-semibold text-slate-700">
+              <!-- Checkbox -->
+              <th class="w-12 px-4 py-3">
+                <input type="checkbox" />
+              </th>
+
+              <!-- Course -->
+              <th
+                class="w-64 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                COURSE
+              </th>
+
+              <!-- Description -->
+              <th
+                class="w-96 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                DESCRIPTION
+              </th>
+
+              <!-- Department -->
+              <th
+                class="w-48 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                DEPARTMENT
+              </th>
+
+              <!-- Students -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                STUDENTS
+              </th>
+
+              <!-- Status -->
+              <th
+                class="w-32 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                STATUS
+              </th>
+
+              <!-- Created -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                CREATED
+              </th>
+
+              <!-- Updated -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                UPDATED
+              </th>
+
+              <!-- Actions -->
+              <th
+                class="w-40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+              >
+                ACTIONS
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-100 text-sm">
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3">
+                <input type="checkbox" />
+              </td>
+
+              <!-- Course Name -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sm font-semibold text-sky-700"
+                  >
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-slate-800">BS Computer Science</p>
+
+                    <p class="text-xs text-slate-500">BSCS</p>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Description -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="group relative">
+                  <span class="block max-w-[280px] truncate text-sm text-slate-600">
+                    A program focused on software development, computing, and information technology
+                  </span>
+
+                  <div
+                    class="pointer-events-none absolute bottom-full left-0 z-20 mb-2 hidden w-max max-w-xs rounded-lg bg-slate-800 px-3 py-2 text-xs text-white shadow-lg group-hover:block"
+                  >
+                    A program focused on software development, computing, and information technology
+                  </div>
+                </div>
+              </td>
+
+              <!-- Department -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 ring-1 ring-purple-200"
+                >
+                  <i class="fa-solid fa-building-columns text-[10px]"></i>
+                  Computer Studies
+                </span>
+              </td>
+
+              <!-- Students -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200"
+                >
+                  <i class="fa-solid fa-users text-[10px]"></i>
+                  125 Students
+                </span>
+              </td>
+
+              <!-- Status -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 ring-1 ring-green-200"
+                >
+                  <i class="fa-solid fa-circle-check text-[10px]"></i>
+                  Active
+                </span>
+              </td>
+
+              <!-- Created -->
+              <td class="whitespace-nowrap px-4 py-3 text-slate-500">Jul 28, 2026</td>
+
+              <!-- Updated -->
+              <td class="whitespace-nowrap px-4 py-3 text-slate-500">Jul 28, 2026</td>
+
+              <!-- Actions -->
+              <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex justify-end gap-1.5">
+                  <!-- View -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-green-50 hover:text-green-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-eye text-sm"></i>
+
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      View Course
+                    </span>
+                  </button>
+
+                  <!-- Edit -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-sky-50 hover:text-sky-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-pen text-sm"></i>
+
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      Edit Course
+                    </span>
+                  </button>
+
+                  <!-- Delete -->
+                  <button
+                    class="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-all duration-200 hover:scale-110 hover:bg-red-50 hover:text-red-600 active:scale-95"
+                  >
+                    <i class="fa-solid fa-trash text-sm"></i>
+
+                    <span
+                      class="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-white shadow-lg group-hover:block"
+                    >
+                      Delete Course
+                    </span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex items-center justify-between border-t border-slate-100 px-4 py-3">
+      <div class="text-sm text-slate-600">
+        <span class="font-semibold">128</span> courses
+
+        <span class="mx-2 text-slate-300">|</span>
+
+        Page <span class="font-semibold">1</span> of
+        <span class="font-semibold">13</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-600">Jump to</label>
+
+          <input
+            type="number"
+            min="1"
+            max="13"
+            value="1"
+            class="w-14 rounded-lg border border-slate-200 px-2 py-1.5 text-center text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50 disabled:opacity-50"
+          disabled
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <span
+          class="flex h-9 min-w-9 items-center justify-center rounded-lg bg-sky-600 px-3 text-sm font-semibold text-white"
+        >
+          1
+        </span>
+
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 transition hover:bg-slate-50"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

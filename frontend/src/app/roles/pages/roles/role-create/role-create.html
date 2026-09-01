@@ -1,0 +1,228 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Create Role</h1>
+
+    <p class="mt-1 text-sm text-slate-500">Create a new role and assign system permissions.</p>
+  </div>
+
+  <!-- Content -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- ================= FORM ================= -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Role Information</h2>
+
+      <form [formGroup]="roleForm" class="space-y-4">
+        <!-- Role Name -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Role Name </label>
+
+          <input
+            type="text"
+            formControlName="roleName"
+            placeholder="Administrator"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Role Code -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Role Code </label>
+
+          <input
+            type="text"
+            formControlName="roleCode"
+            placeholder="ADMIN"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Description </label>
+
+          <textarea
+            rows="4"
+            formControlName="description"
+            placeholder="Describe this role..."
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          ></textarea>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Status </label>
+
+          <select
+            formControlName="status"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          >
+            <option value="">Select Status</option>
+
+            <option value="ACTIVE">ACTIVE</option>
+
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+
+        <!-- Permissions -->
+
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-600"> Permissions </label>
+
+          <div
+            class="grid max-h-96 grid-cols-1 gap-3 overflow-y-auto rounded-xl border border-slate-200 p-4 sm:grid-cols-2 scrollbar-thin"
+          >
+            @for (permission of permissions; track permission.id) {
+              <label
+                class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:bg-sky-50"
+              >
+                <div>
+                  <p class="text-sm font-medium text-slate-700">
+                    {{ permission.permissionName }}
+                  </p>
+
+                  <p class="text-xs text-slate-400">
+                    {{ permission.permissionCode }}
+                  </p>
+                </div>
+
+                <input
+                  type="checkbox"
+                  class="h-5 w-5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                />
+              </label>
+            }
+          </div>
+        </div>
+
+        <!-- Submit -->
+
+        <button
+          type="submit"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
+        >
+          <i class="fa-solid fa-user-shield"></i>
+
+          Create Role
+        </button>
+      </form>
+    </div>
+
+    <!-- ================= PREVIEW ================= -->
+
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Role Preview</h2>
+
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <!-- Header -->
+
+        <div class="bg-sky-600 px-6 py-5">
+          <div class="flex items-center gap-4">
+            <div
+              class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-3xl text-sky-700 ring-4 ring-white/40"
+            >
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="text-white">
+              <h3 class="text-xl font-bold">
+                {{ roleForm.value.roleName || 'Role Name' }}
+              </h3>
+
+              <p class="mt-1 text-sm text-sky-100">
+                {{ roleForm.value.roleCode || 'ROLE_CODE' }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body -->
+
+        <div class="space-y-4 p-6">
+          <!-- Description -->
+
+          <div class="rounded-xl bg-slate-50 p-4">
+            <p class="text-xs text-slate-400">Description</p>
+
+            <p class="mt-2 text-sm text-slate-700">
+              {{ roleForm.value.description || 'No description provided.' }}
+            </p>
+          </div>
+
+          <!-- Permission Count -->
+
+          <div class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-key text-sky-600"></i>
+
+              <span class="text-sm text-slate-600"> Assigned Permissions </span>
+            </div>
+
+            <span class="text-sm font-bold text-slate-700">
+              {{ permissions.filter((p) => p.allowed).length }}
+            </span>
+          </div>
+
+          <!-- Permissions List -->
+
+          <div>
+            <p class="mb-3 text-xs font-medium uppercase tracking-wide text-slate-400">
+              Permissions
+            </p>
+
+            <div class="space-y-2">
+              @for (permission of permissions; track permission.id) {
+                @if (permission.allowed) {
+                  <div class="flex items-center justify-between rounded-xl bg-green-50 px-3 py-2">
+                    <span class="text-sm text-green-700">
+                      {{ permission.permissionName }}
+                    </span>
+
+                    <i class="fa-solid fa-check text-green-600"></i>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+
+          <!-- Status -->
+
+          <div
+            class="flex items-center justify-between rounded-xl border px-4 py-3"
+            [class.border-green-100]="roleForm.value.status === 'ACTIVE'"
+            [class.bg-green-50]="roleForm.value.status === 'ACTIVE'"
+            [class.text-green-700]="roleForm.value.status === 'ACTIVE'"
+            [class.border-red-100]="roleForm.value.status === 'INACTIVE'"
+            [class.bg-red-50]="roleForm.value.status === 'INACTIVE'"
+            [class.text-red-700]="roleForm.value.status === 'INACTIVE'"
+            [class.border-slate-200]="!roleForm.value.status"
+            [class.bg-slate-50]="!roleForm.value.status"
+          >
+            <div class="flex items-center gap-2">
+              @if (roleForm.value.status === 'ACTIVE') {
+                <i class="fa-solid fa-circle-check text-green-600"></i>
+              } @else if (roleForm.value.status === 'INACTIVE') {
+                <i class="fa-solid fa-circle-xmark text-red-600"></i>
+              } @else {
+                <i class="fa-solid fa-circle-question text-slate-400"></i>
+              }
+
+              <span class="text-sm font-medium"> Role Status </span>
+            </div>
+
+            <span class="text-sm font-bold">
+              {{ roleForm.value.status || 'NONE' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+
+        <div class="border-t border-slate-100 bg-slate-50 px-6 py-3">
+          <p class="text-center text-xs text-slate-400">Acadex Role Preview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+<div class="mx-auto mt-6 max-w-7xl space-y-4">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Create Professor</h1>
+
+    <p class="mt-1 text-sm text-slate-500">
+      Register a new professor account and assign academic information.
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Form -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Professor Information</h2>
+
+      <div class="space-y-4">
+        <!-- Profile -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-600"> Profile Picture </label>
+
+          <input type="file" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+
+        <!-- Name -->
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> First Name </label>
+
+            <input
+              type="text"
+              placeholder="Juan"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Middle Name </label>
+
+            <input
+              type="text"
+              placeholder="Miguel"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Last Name </label>
+
+            <input
+              type="text"
+              placeholder="Dela Cruz"
+              class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Email </label>
+
+          <input
+            type="email"
+            placeholder="professor@acadex.edu.ph"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Employee ID -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Employee ID </label>
+
+          <input
+            type="text"
+            placeholder="EMP-2026-001"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Department </label>
+
+          <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Engineering</option>
+          </select>
+        </div>
+
+        <!-- Specialization -->
+        <div>
+          <label class="mb-1 block text-sm text-slate-600"> Specialization </label>
+
+          <input
+            type="text"
+            placeholder="Software Engineering"
+            class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+        </div>
+
+        <!-- Rank -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Academic Rank </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>Instructor</option>
+              <option>Assistant Professor</option>
+              <option>Associate Professor</option>
+              <option>Professor</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm text-slate-600"> Status </label>
+
+            <select class="h-10 w-full rounded-xl border border-slate-200 px-3 text-sm">
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
+        >
+          <i class="fa-solid fa-user-plus"></i>
+
+          Create Professor
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-5 text-lg font-semibold text-slate-800">Professor Preview</h2>
+
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <!-- Header -->
+        <div class="bg-sky-600 px-6 py-5">
+          <div class="flex items-center gap-4">
+            <div
+              class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold text-sky-700 ring-4 ring-white/40"
+            >
+              JD
+            </div>
+
+            <div class="text-white">
+              <h3 class="text-xl font-bold">Juan Dela Cruz</h3>
+
+              <p class="text-sm text-sky-100">Professor</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="space-y-4 p-6">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Email</p>
+
+              <p class="text-sm font-medium text-slate-700">professor@acadex.edu.ph</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Department</p>
+
+              <p class="mt-1 text-sm font-semibold text-slate-700">Computer Science</p>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs text-slate-400">Rank</p>
+
+              <p class="mt-1 text-sm font-semibold text-slate-700">Professor</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-green-100 bg-green-50 px-4 py-3">
+            <p class="text-xs text-green-600">Employment Status</p>
+
+            <p class="text-sm font-bold text-green-700">Active Faculty</p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 bg-slate-50 px-6 py-3">
+          <p class="text-center text-xs text-slate-400">Acadex Faculty Profile Preview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
