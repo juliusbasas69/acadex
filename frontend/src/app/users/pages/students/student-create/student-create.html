@@ -19,8 +19,98 @@
         <div>
           <label class="mb-2 block text-sm font-medium text-slate-600"> Profile Picture </label>
 
-          <input type="file" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+          />
         </div>
+
+        <!-- Cropper Modal -->
+        @if (showCropper) {
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+            <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+              <h2 class="mb-5 text-lg font-semibold text-slate-800">Adjust Profile Picture</h2>
+
+              <!-- Cropper -->
+              <div
+                #cropContainer
+                class="relative mx-auto h-80 w-80 overflow-hidden rounded-xl bg-white"
+                (mousedown)="startDrag($event)"
+                (mousemove)="onDrag($event)"
+                (mouseup)="stopDrag()"
+                (mouseleave)="stopDrag()"
+              >
+                <!-- Image -->
+                <img
+                  [src]="imagePreview"
+                  [style.width.px]="imageWidth"
+                  [style.height.px]="imageHeight"
+                  [style.left.px]="imageX"
+                  [style.top.px]="imageY"
+                  class="absolute max-w-none select-none"
+                  draggable="false"
+                />
+
+                <!-- Dark outside crop area -->
+                <div
+                  class="pointer-events-none absolute inset-0"
+                  style="
+                    background: radial-gradient(
+                      circle 160px at center,
+                      transparent 159px,
+                      rgba(0, 0, 0, 0.55) 161px
+                    );
+                  "
+                ></div>
+
+                <!-- Crop circle -->
+                <div
+                  class="pointer-events-none absolute inset-0 rounded-full border-2 border-white"
+                ></div>
+              </div>
+
+              <!-- Zoom -->
+              <div class="mt-6">
+                <div class="mb-2 flex justify-between">
+                  <span class="text-sm font-medium text-slate-600"> Zoom </span>
+
+                  <span class="text-sm text-slate-400"> {{ zoom.toFixed(1) }}x </span>
+                </div>
+
+                <input
+                  type="range"
+                  min="1"
+                  max="3"
+                  step="0.1"
+                  [value]="zoom"
+                  (input)="changeZoom($event)"
+                  class="w-full"
+                />
+              </div>
+
+              <!-- Buttons -->
+              <div class="mt-6 flex justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeCropper()"
+                  class="rounded-xl px-4 py-2 text-sm text-slate-600 hover:bg-slate-100"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="button"
+                  (click)="saveCrop()"
+                  class="rounded-xl bg-sky-500 px-5 py-2 text-sm font-medium text-white hover:bg-sky-600"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        }
 
         <!-- Name -->
         <div class="grid gap-4 sm:grid-cols-3">
@@ -363,11 +453,19 @@
         <div class="bg-sky-600 px-6 py-5">
           <div class="flex items-center gap-4">
             <!-- Avatar -->
-            <div
-              class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold text-sky-700 ring-4 ring-white/40"
-            >
-              JM
-            </div>
+            @if (croppedImage) {
+              <img
+                [src]="croppedImage"
+                alt="Profile"
+                class="flex h-20 w-20 rounded-full object-cover ring-4 ring-white/40"
+              />
+            } @else {
+              <div
+                class="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold text-sky-700 ring-4 ring-white/40"
+              >
+                JM
+              </div>
+            }
 
             <div class="text-white">
               <h3 class="text-xl font-bold">
